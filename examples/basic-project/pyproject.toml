@@ -1,0 +1,15 @@
+[project]
+name = "basic-project"
+version = "0"
+requires-python = ">=3.11"
+dependencies = []
+
+[dependency-groups]
+dev = ["fleet-testkit"]
+
+[tool.pytest.ini_options]
+addopts = "-p fleet_testkit -p no:cacheprovider"
+required_plugins = ["fleet-testkit>=0.6"]
+testpaths = ["tests"]
+testkit_spawn_policy = "enforce"
+testkit_lint = "enforce"

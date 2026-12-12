@@ -1,0 +1,56 @@
+[project]
+name = "fleet-testkit"
+version = "0.6.0"
+description = "A pytest plugin that makes a test unable to leak a process it started"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Framework :: Pytest",
+    "Operating System :: MacOS",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Topic :: Software Development :: Testing",
+]
+dependencies = [
+    "packaging>=22",
+    "pytest>=7.0",
+]
+
+[project.scripts]
+fleet-testkit-supervisor = "fleet_testkit.supervisor_main:main"
+fleet-testkit-lint = "fleet_testkit.lint:main"
+
+[project.entry-points.pytest11]
+fleet_testkit = "fleet_testkit.plugin"
+fleet_testkit_temproot = "fleet_testkit.temproot"
+
+[dependency-groups]
+dev = [
+    "pytest-xdist>=3.0",
+    "pyyaml>=6",
+    "ruff==0.17.6",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.8,<0.14"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+source-include = [
+    "tests/**",
+    "examples/**",
+    "scripts/**",
+    ".github/**",
+    ".fleet-testkit-baseline.txt",
+    "pytest.ini",
+    "CHANGELOG.md",
+    "CONTRIBUTING.md",
+    "SECURITY.md",
+]
+
+[tool.ruff.lint]
+# Correctness floor only: complexity rules (C901, PLR, ERA, ARG, B) are left out.
+select = ["E4", "E7", "E9", "F", "PT002", "PT003", "PT008", "PT010", "PT013", "PT015", "PT016", "PT020", "PT021", "PT023", "PT024", "PT025", "PT026", "PT030", "PT031"]
