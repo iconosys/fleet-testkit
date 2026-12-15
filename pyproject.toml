@@ -31,7 +31,7 @@ fleet_testkit_temproot = "fleet_testkit.temproot"
 dev = [
     "pytest-xdist>=3.0",
     "pyyaml>=6",
-    "ruff==0.17.6",
+    "ruff==0.17.7",
 ]
 
 [build-system]
