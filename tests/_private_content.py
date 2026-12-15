@@ -18,7 +18,7 @@ import sys
 
 PACKAGE = Path(__file__).resolve().parent.parent
 SKIPPED_DIRS = frozenset(
-    {".venv", "__pycache__", ".pytest_cache", ".ruff_cache", "dist", "build"}
+    {".git", ".venv", "__pycache__", ".pytest_cache", ".ruff_cache", "dist", "build"}
 )
 _PLACEHOLDER_USER = (
     r"(?!(?:user|example(?:-user|-person)?|dev|runner)(?![A-Za-z0-9._-]))"
